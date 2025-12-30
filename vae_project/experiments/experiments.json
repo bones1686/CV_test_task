@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1,
+    "name": "baseline_vae_latent64",
+    "folder": "20251230_193505_baseline_vae_latent64",
+    "timestamp": "20251230_193505",
+    "datetime": "2025-12-30T19:35:10.557603",
+    "description": "Р‘Р°Р·РѕРІС‹Р№ VAE: latent_dim=64, 50 СЌРїРѕС…, lr=0.001, batch_size=128, Fashion-MNIST",
+    "metrics": {
+      "final_train_loss": 236.0298853165064,
+      "final_val_loss": 237.99915052969246,
+      "epochs": 50
+    }
+  },
+  {
+    "id": 2,
+    "name": "baseline_vae_v2",
+    "folder": "20251230_212445_baseline_vae_v2",
+    "timestamp": "20251230_212445",
+    "datetime": "2025-12-30T21:24:51.012676",
+    "description": "Р‘Р°Р·РѕРІС‹Р№ VAE РїРµСЂРµРґ РґРѕР±Р°РІР»РµРЅРёРµРј beta-VAE, KL annealing, lr_scheduler. latent_dim=64",
+    "metrics": {
+      "final_train_loss": 237.16131370087973,
+      "final_val_loss": 239.0079453866693,
+      "epochs": 50
+    }
+  }
+]

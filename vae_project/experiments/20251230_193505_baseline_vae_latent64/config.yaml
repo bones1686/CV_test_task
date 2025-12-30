@@ -1,0 +1,27 @@
+# VAE Configuration for Fashion-MNIST
+
+model:
+  latent_dim: 64
+  input_channels: 1
+  image_size: 28
+  encoder_channels: [32, 64, 128]
+  decoder_channels: [128, 64, 32]
+
+training:
+  epochs: 50
+  batch_size: 128
+  learning_rate: 0.001
+  num_workers: 4
+
+logging:
+  save_every: 5          # Save checkpoint every N epochs
+  sample_every: 1        # Generate samples every N epochs
+  num_samples: 64        # Number of samples to generate
+
+paths:
+  data_dir: "./data"
+  output_dir: "./outputs"
+  checkpoint_dir: "./outputs/checkpoints"
+  images_dir: "./outputs/images"
+  logs_dir: "./outputs/logs"
+
