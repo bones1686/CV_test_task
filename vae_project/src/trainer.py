@@ -108,6 +108,8 @@ class Trainer:
         kl_annealing_config: Optional[Dict[str, Any]] = None,
         # LR Scheduler parameters
         lr_scheduler_config: Optional[Dict[str, Any]] = None,
+        # Reconstruction loss parameters
+        recon_loss_config: Optional[Dict[str, Any]] = None,
     ):
         """
         Initialize trainer.
@@ -126,6 +128,7 @@ class Trainer:
             beta: Final beta value for β-VAE
             kl_annealing_config: Configuration for KL annealing
             lr_scheduler_config: Configuration for LR scheduler
+            recon_loss_config: Configuration for reconstruction loss
         """
         self.model = model
         self.train_loader = train_loader
@@ -137,6 +140,13 @@ class Trainer:
         self.sample_every = sample_every
         self.num_samples = num_samples
         self.beta = beta
+        
+        # Reconstruction loss settings
+        self.recon_loss_type = "gaussian"  # Default to gaussian for sharper images
+        self.gaussian_log_var = -1.0
+        if recon_loss_config:
+            self.recon_loss_type = recon_loss_config.get("type", "gaussian")
+            self.gaussian_log_var = recon_loss_config.get("gaussian_log_var", -1.0)
         
         # Move model to device
         self.model.to(self.device)
@@ -234,12 +244,21 @@ class Trainer:
             # Forward pass
             x_recon, mu, log_var = self.model(images)
             
-            # Compute loss with current beta
-            loss, recon_loss, kl_loss = elbo_loss(x_recon, images, mu, log_var, beta=beta)
+            # Compute loss with current beta and reconstruction loss type
+            loss, recon_loss, kl_loss = elbo_loss(
+                x_recon, images, mu, log_var, 
+                beta=beta,
+                recon_loss_type=self.recon_loss_type,
+                gaussian_log_var=self.gaussian_log_var,
+            )
             
             # Backward pass
             self.optimizer.zero_grad()
             loss.backward()
+            
+            # Gradient clipping to prevent exploding gradients
+            torch.nn.utils.clip_grad_norm_(self.model.parameters(), max_norm=1.0)
+            
             self.optimizer.step()
             
             # Accumulate losses
@@ -290,8 +309,13 @@ class Trainer:
             # Forward pass
             x_recon, mu, log_var = self.model(images)
             
-            # Compute loss with current beta
-            loss, recon_loss, kl_loss = elbo_loss(x_recon, images, mu, log_var, beta=beta)
+            # Compute loss with current beta and reconstruction loss type
+            loss, recon_loss, kl_loss = elbo_loss(
+                x_recon, images, mu, log_var, 
+                beta=beta,
+                recon_loss_type=self.recon_loss_type,
+                gaussian_log_var=self.gaussian_log_var,
+            )
             
             # Accumulate losses
             total_loss += loss.item()
@@ -320,6 +344,8 @@ class Trainer:
         print(f"Training samples: {len(self.train_loader.dataset)}")
         print(f"Test samples: {len(self.test_loader.dataset)}")
         print(f"Beta (final): {self.beta}")
+        print(f"Reconstruction loss: {self.recon_loss_type}" + 
+              (f" (log_var={self.gaussian_log_var})" if self.recon_loss_type == "gaussian" else ""))
         if self.kl_annealer:
             print(f"KL Annealing: {self.kl_annealer.schedule} from epoch {self.kl_annealer.start_epoch} to {self.kl_annealer.end_epoch}")
         if self.scheduler:

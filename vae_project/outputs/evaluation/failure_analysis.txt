@@ -1,0 +1,33 @@
+============================================================
+FAILURE ANALYSIS
+============================================================
+
+Total failures analyzed: 20
+Average MSE: 0.0752
+Average |mu| norm: 3.85
+
+--- Failures by Class ---
+  T-shirt/top: 7 failures
+  Shirt: 3 failures
+  Bag: 3 failures
+  Pullover: 3 failures
+  Trouser: 1 failures
+  Sneaker: 1 failures
+  Dress: 1 failures
+  Sandal: 1 failures
+
+--- Hypotheses ---
+1. 'T-shirt/top' has most failures - likely due to:
+   - High intra-class variability (patterns, textures)
+   - Fine details (logos, prints) hard to reconstruct
+
+2. General VAE limitations observed:
+   - Blurriness from averaging in latent space
+   - BCE loss encourages mean predictions
+   - High-frequency details lost in bottleneck
+
+3. 1 failures have unusually high |mu| (>5.8):
+   - These samples are outliers in latent space
+   - May indicate distribution mismatch or rare variations
+
+============================================================

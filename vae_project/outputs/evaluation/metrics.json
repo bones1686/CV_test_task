@@ -1,0 +1,100 @@
+{
+  "model": {
+    "latent_dim": 64,
+    "parameters": 581249,
+    "checkpoint_epoch": 50,
+    "final_train_loss": 244.20402122562768,
+    "final_val_loss": 245.8740489959717
+  },
+  "overall_metrics": {
+    "mse_mean": 0.015214255079627037,
+    "mse_std": 0.009125090204179287,
+    "ssim_mean": 0.8947538905978203,
+    "ssim_std": 0.09577552055095073,
+    "kl_mean": 13.642046928405762,
+    "kl_std": 3.430112600326538,
+    "num_samples": 10000
+  },
+  "per_class_metrics": {
+    "0": {
+      "class_name": "T-shirt/top",
+      "mse_mean": 0.014668294185306878,
+      "mse_std": 0.009936153193660133,
+      "ssim_mean": 0.8969842012226582,
+      "ssim_std": 0.10440295103528638,
+      "num_samples": 1000
+    },
+    "1": {
+      "class_name": "Trouser",
+      "mse_mean": 0.00888699627830647,
+      "mse_std": 0.006232922383127977,
+      "ssim_mean": 0.9481508077681065,
+      "ssim_std": 0.05939363699827004,
+      "num_samples": 1000
+    },
+    "2": {
+      "class_name": "Pullover",
+      "mse_mean": 0.014657800500746816,
+      "mse_std": 0.00886376195932215,
+      "ssim_mean": 0.8946797580718994,
+      "ssim_std": 0.0989552800171861,
+      "num_samples": 1000
+    },
+    "3": {
+      "class_name": "Dress",
+      "mse_mean": 0.014400079664075747,
+      "mse_std": 0.00800004593185281,
+      "ssim_mean": 0.9069018698632717,
+      "ssim_std": 0.09232180591588776,
+      "num_samples": 1000
+    },
+    "4": {
+      "class_name": "Coat",
+      "mse_mean": 0.013922826274065301,
+      "mse_std": 0.007515961289392004,
+      "ssim_mean": 0.9246985850930214,
+      "ssim_std": 0.07702115637989525,
+      "num_samples": 1000
+    },
+    "5": {
+      "class_name": "Sandal",
+      "mse_mean": 0.021277431718539446,
+      "mse_std": 0.010328979230283775,
+      "ssim_mean": 0.7814295743405819,
+      "ssim_std": 0.09028601584948913,
+      "num_samples": 1000
+    },
+    "6": {
+      "class_name": "Shirt",
+      "mse_mean": 0.01500638204626739,
+      "mse_std": 0.009659096364842962,
+      "ssim_mean": 0.878068734139204,
+      "ssim_std": 0.1105630974464296,
+      "num_samples": 1000
+    },
+    "7": {
+      "class_name": "Sneaker",
+      "mse_mean": 0.012742416828870774,
+      "mse_std": 0.005634037440653116,
+      "ssim_mean": 0.9046362709105015,
+      "ssim_std": 0.0620938300519655,
+      "num_samples": 1000
+    },
+    "8": {
+      "class_name": "Bag",
+      "mse_mean": 0.021336254701483995,
+      "mse_std": 0.009482792763141902,
+      "ssim_mean": 0.8802518078684807,
+      "ssim_std": 0.09216261263984131,
+      "num_samples": 1000
+    },
+    "9": {
+      "class_name": "Ankle boot",
+      "mse_mean": 0.01516105064470321,
+      "mse_std": 0.006287188234899068,
+      "ssim_mean": 0.931607086122036,
+      "ssim_std": 0.04636042280455682,
+      "num_samples": 1000
+    }
+  }
+}

@@ -90,6 +90,8 @@ def main(config_path: str = "configs/config.yaml"):
         kl_annealing_config=training_config.get("kl_annealing", None),
         # LR Scheduler
         lr_scheduler_config=training_config.get("lr_scheduler", None),
+        # Reconstruction loss
+        recon_loss_config=training_config.get("reconstruction_loss", None),
     )
     
     # Print configuration summary
@@ -111,6 +113,12 @@ def main(config_path: str = "configs/config.yaml"):
         print(f"  - LR Scheduler: {lr_config['type']}")
     else:
         print("  - LR Scheduler: disabled")
+    
+    recon_config = training_config.get("reconstruction_loss", {})
+    recon_type = recon_config.get("type", "gaussian")
+    print(f"  - Reconstruction loss: {recon_type}")
+    if recon_type == "gaussian":
+        print(f"    - Gaussian log_var: {recon_config.get('gaussian_log_var', -1.0)}")
     
     print("=" * 60)
     print("Starting training...")

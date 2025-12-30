@@ -1,0 +1,59 @@
+
+============================================================
+EVALUATION METRICS
+============================================================
+
+--- Overall Metrics ---
+  MSE:  0.0152 ± 0.0091
+  SSIM: 0.8948 ± 0.0958
+  KL:   13.64 ± 3.43
+  Samples evaluated: 10000
+
+--- Per-Class Metrics ---
+Class           MSE          SSIM              N
+-----------------------------------------------
+T-shirt/top     0.0147±0.010  0.897±0.104    1000
+Trouser         0.0089±0.006  0.948±0.059    1000
+Pullover        0.0147±0.009  0.895±0.099    1000
+Dress           0.0144±0.008  0.907±0.092    1000
+Coat            0.0139±0.008  0.925±0.077    1000
+Sandal          0.0213±0.010  0.781±0.090    1000
+Shirt           0.0150±0.010  0.878±0.111    1000
+Sneaker         0.0127±0.006  0.905±0.062    1000
+Bag             0.0213±0.009  0.880±0.092    1000
+Ankle boot      0.0152±0.006  0.932±0.046    1000
+============================================================
+
+============================================================
+FAILURE ANALYSIS
+============================================================
+
+Total failures analyzed: 20
+Average MSE: 0.0752
+Average |mu| norm: 3.85
+
+--- Failures by Class ---
+  T-shirt/top: 7 failures
+  Shirt: 3 failures
+  Bag: 3 failures
+  Pullover: 3 failures
+  Trouser: 1 failures
+  Sneaker: 1 failures
+  Dress: 1 failures
+  Sandal: 1 failures
+
+--- Hypotheses ---
+1. 'T-shirt/top' has most failures - likely due to:
+   - High intra-class variability (patterns, textures)
+   - Fine details (logos, prints) hard to reconstruct
+
+2. General VAE limitations observed:
+   - Blurriness from averaging in latent space
+   - BCE loss encourages mean predictions
+   - High-frequency details lost in bottleneck
+
+3. 1 failures have unusually high |mu| (>5.8):
+   - These samples are outliers in latent space
+   - May indicate distribution mismatch or rare variations
+
+============================================================

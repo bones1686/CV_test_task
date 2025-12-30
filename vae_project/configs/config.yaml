@@ -2,7 +2,7 @@
 # With β-VAE, KL Annealing, and LR Scheduler improvements
 
 model:
-  latent_dim: 128              # Increased from 64
+  latent_dim: 64
   input_channels: 1
   image_size: 28
   encoder_channels: [32, 64, 128]
@@ -10,12 +10,17 @@ model:
 
 training:
   epochs: 50
-  batch_size: 128
+  batch_size: 256
   learning_rate: 0.001
   num_workers: 4
   
   # β-VAE settings
-  beta: 1.0                    # Final beta value for KL term (β-VAE)
+  beta: 1.5                    # β > 1 for more disentangled representations (β-VAE)
+  
+  # Reconstruction loss settings
+  reconstruction_loss:
+    type: "bce"                # "bce" for Binary Cross-Entropy, "gaussian" for Gaussian NLL
+    gaussian_log_var: -1.0     # Log variance for Gaussian loss (only if type: gaussian)
   
   # KL Annealing settings
   kl_annealing:
@@ -27,7 +32,7 @@ training:
   
   # Learning rate scheduler
   lr_scheduler:
-    enabled: true
+    enabled: false             # Disabled - use constant LR
     type: "cosine"             # "cosine", "step", or "plateau"
     # For cosine scheduler
     T_max: 50                  # Number of epochs for cosine cycle
@@ -41,7 +46,7 @@ training:
 
 logging:
   save_every: 5                # Save checkpoint every N epochs
-  sample_every: 1              # Generate samples every N epochs
+  sample_every: 10              # Generate samples every N epochs
   num_samples: 64              # Number of samples to generate
 
 paths:
